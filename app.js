@@ -2,17 +2,17 @@
 
 // ── Config ────────────────────────────────────────────────────────────────────
 // The question text lives in a private repo and is fetched with a GitHub token.
-const CONTENT_REPO = "phyxphysio/together-content";
+const CONTENT_REPO = "phyxphysio/bond-me-content";
 const CONTENT_PATH = "content.json";
 const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 
 const KEYS = {
-  settings: "together.settings",
-  content: "together.content",
-  token: "together.token",
+  settings: "bondme.settings",
+  content: "bondme.content",
+  token: "bondme.token",
   sharedToken: "ghToken", // the meal planner's token (same github.io origin)
-  game: "together.game20",
-  deck: (id) => `together.deck.${id}`,
+  game: "bondme.game20",
+  deck: (id) => `bondme.deck.${id}`,
 };
 
 // ── Storage helpers ───────────────────────────────────────────────────────────
@@ -28,7 +28,7 @@ function load(key, fallback) {
 function save(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
 function drop(key) { localStorage.removeItem(key); }
 
-const DEFAULT_SETTINGS = { names: ["", ""], scale: 1, theme: "dark", intimate: false };
+const DEFAULT_SETTINGS = { names: ["Liam", "Chi"], scale: 1, theme: "dark", intimate: true };
 let settings = { ...DEFAULT_SETTINGS, ...load(KEYS.settings, {}) };
 function saveSettings() { save(KEYS.settings, settings); applySettings(); }
 
@@ -138,7 +138,7 @@ async function fetchContent(token) {
   }
   if (res.status === 401) throw new ContentError("token", "That token didn't work. It may have expired.");
   if (res.status === 403 || res.status === 404) {
-    throw new ContentError("token", "That token can't see the questions. It needs access to the private together-content repo.");
+    throw new ContentError("token", "That token can't see the questions. It needs access to the private bond-me-content repo.");
   }
   if (!res.ok) throw new ContentError("network", `GitHub returned an error (${res.status}). Try again.`);
   return res.json();
@@ -198,7 +198,7 @@ function showGate(message) {
     btn);
 
   show(
-    h("h1", {}, "Together"),
+    h("h1", {}, "Bond Me"),
     h("p", {}, "Enter the same GitHub token you use for the meal planner. It stays on this phone."),
     err,
     form,
@@ -236,7 +236,7 @@ function renderHome() {
     : null;
 
   show(
-    h("h1", {}, "Together"),
+    h("h1", {}, "Bond Me"),
     note,
     h("div", { class: "stack" }, items),
     h("hr"),
@@ -314,7 +314,7 @@ function renderSettings() {
       h("div", { class: "row" }, themeBtn("dark", "Dark"), themeBtn("light", "Light"), themeBtn("auto", "Auto"))),
     h("hr"),
     intimateBtn,
-    h("p", { class: "muted" }, "Leave this off when you're out. It hides questions about sex."),
+    h("p", { class: "muted" }, "Turn this off when you're out if you'd rather hide the questions about sex."),
     h("hr"),
     refreshBtn,
   );

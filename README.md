@@ -1,4 +1,4 @@
-# Together
+# Bond Me
 
 A small, offline-friendly app for two: question games for getting to know each other, built for a single phone passed back and forth.
 
@@ -9,7 +9,7 @@ A small, offline-friendly app for two: question games for getting to know each o
 ## Local testing
 
 `content.local.json` (gitignored) should point at the private content file, e.g.
-`ln -s ../together-content/content.json content.local.json`, then run `python3 -m http.server` and open http://localhost:8000.
+`ln -s ../bond-me-content/content.json content.local.json`, then run `python3 -m http.server` and open http://localhost:8000.
 
 ## Adding exercises
 

@@ -1,5 +1,5 @@
 // Caches the app shell so it opens with no signal. Questions are cached by app.js.
-const CACHE = "together-v1";
+const CACHE = "bondme-v1";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {

@@ -1,6 +1,6 @@
 {
-  "name": "Together",
-  "short_name": "Together",
+  "name": "Bond Me",
+  "short_name": "Bond Me",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
